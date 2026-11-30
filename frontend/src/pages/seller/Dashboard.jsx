@@ -67,7 +67,7 @@ function MetricCard({ icon: Icon, label, value, detail, tone = "blue" }) {
 export default function Dashboard({ adminView = false }) {
   const [products, setProducts] = useState([]);
   const [sales, setSales] = useState([]);
-  const [period, setPeriod] = useState("30");
+  const [period, setPeriod] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -81,7 +81,8 @@ export default function Dashboard({ adminView = false }) {
         if (!active) return;
         if (productResult.status === "fulfilled") setProducts(productResult.value.products ?? []);
         if (salesResult.status === "rejected") throw salesResult.reason;
-        setSales(salesResult.value.orders ?? []);
+        const salesData = adminView ? salesResult.value.sales : salesResult.value.orders;
+        setSales(salesData ?? []);
       })
       .catch(requestError => {
         if (active) setError(requestError.message || "Não foi possível carregar os dados das vendas.");
