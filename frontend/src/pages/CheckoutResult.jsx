@@ -87,7 +87,13 @@ function formatMoney(value) {
 function formatDate(value) {
   if (!value) return "—";
 
-  return new Date(value).toLocaleString("pt-BR", {
+  const date = new Date(
+    value.includes("Z") || value.includes("+")
+      ? value
+      : `${value.replace(" ", "T")}Z`
+  );
+
+  return date.toLocaleString("pt-BR", {
     timeZone: "America/Fortaleza",
     day: "2-digit",
     month: "2-digit",
