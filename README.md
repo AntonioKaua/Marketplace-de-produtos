@@ -82,14 +82,14 @@ Marketplace-de-produtos/
 | Produtos | Criação, edição, exclusão, detalhes, categoria, preço, quantidade, descrição, condição novo/usado, ano e modelo opcionais |
 | Imagens | Upload e exclusão, com limite de oito imagens por anúncio e 5 MB por arquivo na API |
 | Catálogo | Busca por título/descrição, filtros por categoria e preço e ordenação fixa por anúncios mais recentes |
-| Vendedores | Perfil público, anúncios, painel com indicadores e consulta de vendas |
+| Vendedores | Perfil público, anúncios, dashboard de vendas com filtros por período, faturamento, pedidos, quantidades e produtos mais vendidos; exportação do relatório em PDF e Excel |
 | Carrinho | Quantidades e persistência em `localStorage`, separada por usuário |
 | Pedidos | Endereço de entrega, criação, histórico de compras e vendas e nova tentativa de checkout para pedidos pendentes |
 | Pagamentos | Link do Mercado Pago, webhook e consulta do estado do pagamento |
 | Interações | Favoritos, avaliações de produtos e vendedores e conversas vinculadas opcionalmente a um produto |
 | Chat | Mensagens entre participantes, consultadas pela interface a cada três segundos |
 | Suporte | Abertura de chamados, histórico e mensagens; endpoints administrativos de resposta e alteração de status |
-| Administração | Gestão de usuários e papéis, exclusão de anúncios e gestão de categorias |
+| Administração | Gestão de usuários e papéis, exclusão de anúncios, gestão de categorias e dashboard global de vendas |
 | Assistente | Widget Chatbase com identificação do usuário autenticado |
 
 ### Acesso e sessão
@@ -242,6 +242,7 @@ Os caminhos abaixo são relativos ao backend. Pelo frontend, acrescente `/api` �
 | Suporte | `GET` e `POST /support/tickets`; `GET /support/tickets/:id`; `GET` e `POST /support/tickets/:id/messages` |
 | Administração de usuários | `GET /admin/users`, `PATCH /admin/users/:id/role`, `DELETE /admin/users/:id` |
 | Administração de anúncios | `GET /admin/products`, `DELETE /admin/products/:id` |
+| Administração de vendas | `GET /admin/sales` (somente administradores) |
 | Administração de suporte | `GET /admin/support/tickets`; `GET` e `POST /admin/support/tickets/:id/messages`; `PATCH /admin/support/tickets/:id/status` |
 
 A leitura do catálogo, das categorias, dos perfis de vendedores e das avaliações é pública. Alterações em categorias e todas as rotas `/admin` exigem papel administrativo. O webhook é chamado pelo Mercado Pago e usa sua própria validação de assinatura.

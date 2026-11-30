@@ -1,9 +1,10 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { Headset, Layers, Store, Users } from "lucide-react";
+import { BarChart3, Headset, Layers, Store, Users } from "lucide-react";
 
 const LINKS = [
     { to: "/admin/users", label: "Usuários", icon: Users },
     { to: "/admin/products", label: "Produtos", icon: Store },
+    { to: "/admin/sales", label: "Vendas", icon: BarChart3 },
     { to: "/admin/categories", label: "Categorias", icon: Layers },
     { to: "/admin/support", label: "Atendimentos", icon: Headset },
 ];

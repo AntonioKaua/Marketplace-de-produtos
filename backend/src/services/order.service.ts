@@ -243,21 +243,41 @@ export async function listOrdersByBuyer(buyerId: number) {
   }));
 }
 
-export async function listOrdersBySeller(sellerId: number) {
-  const { data, error } = await supabase
-    .from("order_items")
-    .select(
-      `id_order_items, title, unit_price, quantity,
-       order:id_orders ( id_orders, status, creation_date, shipping_city, shipping_state )`,
-    )
-    .eq("id_seller", sellerId)
-    .order("id_order_items", { ascending: false });
+async function listSales(sellerId?: number) {
+  const pageSize = 1000;
+  const rows: any[] = [];
+  const selectFields = `id_order_items, id_seller, title, unit_price, quantity,
+    order:id_orders ( id_orders, status, creation_date, shipping_city, shipping_state )`;
 
-  if (error) {
-    throw new Error(error.message);
+  for (let from = 0; ; from += pageSize) {
+    let query = supabase
+      .from("order_items")
+      .select(selectFields)
+      .order("id_order_items", { ascending: false });
+
+    if (sellerId !== undefined) query = query.eq("id_seller", sellerId);
+    const { data, error } = await query.range(from, from + pageSize - 1);
+
+    if (error) throw new Error(error.message);
+    rows.push(...(data ?? []));
+    if (!data || data.length < pageSize) break;
   }
 
-  return (data ?? []).map((row: any) => ({
+  const sellerNames = new Map<number, string>();
+  if (sellerId === undefined) {
+    const sellerIds = [...new Set(rows.map(row => Number(row.id_seller)).filter(Number.isInteger))];
+    for (let index = 0; index < sellerIds.length; index += 500) {
+      const batch = sellerIds.slice(index, index + 500);
+      const { data, error } = await supabase.from("users").select("id_user, name").in("id_user", batch);
+      if (error) throw new Error(error.message);
+      for (const user of data ?? []) sellerNames.set(user.id_user, user.name);
+    }
+  }
+
+  return rows.map((row: any) => ({
+    id: row.id_order_items,
+    sellerId: row.id_seller,
+    ...(sellerId === undefined ? { sellerName: sellerNames.get(row.id_seller) ?? "Vendedor" } : {}),
     orderId: row.order?.id_orders,
     status: row.order?.status,
     creationDate: row.order?.creation_date,
@@ -269,6 +289,14 @@ export async function listOrdersBySeller(sellerId: number) {
       quantity: row.quantity,
     },
   }));
+}
+
+export function listOrdersBySeller(sellerId: number) {
+  return listSales(sellerId);
+}
+
+export function listAllSales() {
+  return listSales();
 }
 
 export async function isOrderParticipant(order: { buyerId: number; items: { sellerId: number }[] }, userId: number) {

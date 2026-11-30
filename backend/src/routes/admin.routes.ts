@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import {
   getAdminProducts,
+  getAdminSales,
   getUsers,
   patchUserRole,
   removeAdminProduct,
@@ -24,6 +25,7 @@ router.get("/users", getUsers);
 router.patch("/users/:id/role", patchUserRole);
 router.delete("/users/:id", removeUser);
 router.get("/products", getAdminProducts);
+router.get("/sales", getAdminSales);
 router.delete("/products/:id", removeAdminProduct);
 router.get("/support/tickets", getAdminTickets);
 router.get("/support/tickets/:id/messages", getAdminTicketMessages);

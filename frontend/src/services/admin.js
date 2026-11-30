@@ -16,6 +16,10 @@ export function listAdminProductsRequest() {
   return apiRequest("/admin/products");
 }
 
+export function listAdminSalesRequest() {
+  return apiRequest("/admin/sales");
+}
+
 export function deleteAdminProductRequest(id) {
   return apiRequest(`/admin/products/${id}`, { method: "DELETE" });
 }

@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 
 import { deleteUser, listAllUsers, updateUserRole } from "../services/admin.service.js";
+import { listAllSales } from "../services/order.service.js";
 import { deleteProduct, listProducts } from "../services/product.service.js";
 
 // Lista dados públicos de usuários para a gestão administrativa.
@@ -74,6 +75,17 @@ export async function getAdminProducts(_req: Request, res: Response) {
   } catch (error) {
     console.error("Erro ao listar produtos:", error);
     return res.status(500).json({ success: false, message: "Erro interno ao listar produtos." });
+  }
+}
+
+// Exibe todas as vendas da plataforma; a rota exige sessão e papel admin.
+export async function getAdminSales(_req: Request, res: Response) {
+  try {
+    const sales = await listAllSales();
+    return res.status(200).json({ success: true, sales });
+  } catch (error) {
+    console.error("Erro ao listar vendas administrativas:", error);
+    return res.status(500).json({ success: false, message: "Erro interno ao listar vendas." });
   }
 }
 

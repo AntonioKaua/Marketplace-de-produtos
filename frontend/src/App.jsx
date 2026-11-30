@@ -86,6 +86,7 @@ export default function App() {
           <Route index element={<Navigate to="users" replace />} />
           <Route path="users" element={<AdminUsers />} />
           <Route path="products" element={<AdminProducts />} />
+          <Route path="sales" element={<SellerDashboard adminView />} />
           <Route path="categories" element={<AdminCategories />} />
           <Route path="support" element={<AdminSupport />} />
         </Route>
