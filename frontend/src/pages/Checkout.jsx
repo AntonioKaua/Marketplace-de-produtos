@@ -82,9 +82,13 @@ export default function Checkout() {
     try {
       setLoading(true);
       const response = await createOrderRequest({
-        items: cart.map(item => ({ productId: item.id, quantity: item.qty })),
-        shipping,
-      });
+  items: cart.map(item => ({ productId: item.id, quantity: item.qty })),
+  shipping,
+});
+
+console.log("Resposta da criação do pedido:", response);
+
+window.location.href = response.initPoint;
 
       await openCheckout(response.initPoint, response.order.id, navigate);
     } catch (requestError) {

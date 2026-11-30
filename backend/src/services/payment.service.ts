@@ -87,10 +87,10 @@ export async function createPreferenceForOrder(
       ).toISOString(),
 
       back_urls: {
-        success: `${frontendUrl}/checkout/success`,
-        failure: `${frontendUrl}/checkout/failure`,
-        pending: `${frontendUrl}/checkout/pending`,
-      },
+        success: `${frontendUrl}/checkout/success?external_reference=${order.id}`,
+        failure: `${frontendUrl}/checkout/failure?external_reference=${order.id}`,
+        pending: `${frontendUrl}/checkout/pending?external_reference=${order.id}`,
+},
 
       // Auto return só é habilitado quando a URL é pública.
       ...(isLocalFrontendUrl
@@ -219,13 +219,12 @@ export async function processPaymentNotification(
   }
 }
 
-export async function getPaymentStatusForOrder(
-  orderId: Number
-) {
+
+export async function getPaymentStatusForOrder(orderId: number) {
   const { data, error } = await supabase
     .from("payments")
     .select(
-      "status, value, payment_method, creation_date"
+      "status, value, payment_method, creation_date, update_date"
     )
     .eq("id_orders", orderId)
     .order("creation_date", {
@@ -248,5 +247,7 @@ export async function getPaymentStatusForOrder(
     status: data.status as string,
     value: Number(data.value),
     method: data.payment_method as string,
+    createdAt: data.creation_date,
+    confirmedAt: data.update_date,
   };
 }

@@ -14,3 +14,44 @@
   .btn-secondary { @apply inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-700 transition hover:bg-slate-50; }
   .input { @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition placeholder:text-slate-400 focus:border-dts-500 focus:ring-4 focus:ring-dts-100; }
 }
+
+
+@media print {
+  /* Esconde todos os elementos do site */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Mantém visível somente o comprovante */
+  #dts-payment-receipt,
+  #dts-payment-receipt * {
+    visibility: visible !important;
+  }
+
+  /* Posiciona o comprovante na página */
+  #dts-payment-receipt {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 25px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+
+  /* Remove elementos interativos */
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Ajusta a página */
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+}
