@@ -85,15 +85,17 @@ function formatMoney(value) {
 }
 
 function formatDate(value) {
-  if (!value) return "Não disponível";
+  if (!value) return "—";
 
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "Não disponível";
-  }
-
-  return date.toLocaleString("pt-BR");
+  return new Date(value).toLocaleString("pt-BR", {
+    timeZone: "America/Fortaleza",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
 }
 
 function paymentMethodName(method) {
