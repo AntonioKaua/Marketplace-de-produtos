@@ -16,7 +16,7 @@
     "@capacitor/android": "^8.6.2",
     "@capacitor/app": "^8.1.2",
     "@capacitor/app-launcher": "^8.0.1",
-    "@capacitor/core": "^8.6.2",
+    "@capacitor/core": "^8.6.3",
     "@vitejs/plugin-react": "^4.6.0",
     "lucide-react": "^0.468.0",
     "react": "^19.1.0",
