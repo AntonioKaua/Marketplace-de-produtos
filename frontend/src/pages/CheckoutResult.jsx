@@ -393,4 +393,3 @@ export default function CheckoutResult({ variant }) {
     </main>
   );
 }
-q
